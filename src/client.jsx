@@ -48,7 +48,7 @@ export function ControlCard({ scope }) {
         onChange={e => { setPercent(Number(e.target.value)); setSaved(false); setError(''); }} />
       <div className="dcc-scale" aria-hidden="true"><span>1%</span><span>50%</span><span>100%</span></div>
       <p className="dcc-muted">拖动滑块，或聚焦后用 ← / → / ↑ / ↓ 每次微调 1%。默认值为 80%。</p>
-      <div className="dcc-note"><p className="dcc-muted">保存后，已接入插件的会话从下一次执行步骤开始使用新比例。实际触发点仍受模型输出预留与安全余量限制，可能早于滑块比例；100% 也保留原生容量保护。</p><p className="dcc-muted" style={{marginTop:8}}>较低阈值会相应缩小最近历史的保留预算。达到阈值后，DSH 可能先裁剪工具结果，再决定是否生成压缩摘要。</p></div>
+      <div className="dcc-note"><p className="dcc-muted">保存后，已接入插件的会话从下一次执行步骤开始使用新比例。实际触发点仍受模型输出预留与安全余量限制，可能早于滑块比例；100% 也保留原生容量保护。</p><p className="dcc-muted" style={{marginTop:8}}>插件只控制自动压缩的触发阈值。保留与引用预算（包括 retainTail 等设置）、工具结果裁剪、摘要生成和溢出恢复均由 DSH 0.4 原生管理，插件不改写任何压缩策略字段。系统提示、工具定义等固定开销无法压缩，较低阈值可能无法一次就降到阈值以下。</p></div>
       <div className="dcc-footer">
         <button type="button" className="dcc-button dcc-button-primary" disabled={!writable || saving || !dirty} onClick={() => save()}>{saving ? '保存中…' : '保存设置'}</button>
         <button type="button" className="dcc-button" disabled={!writable || saving || (percent === 80 && accepted === 80)} onClick={() => save(80)}>恢复默认 80%</button>

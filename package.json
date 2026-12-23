@@ -46,10 +46,13 @@
       ]
     }
   },
+  "engines": {
+    "dsh": "^0.4.0-alpha.1"
+  },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0",
-    "@deepseek-ai/dsh-compaction-basic": ">=0.2.2-rc.1",
-    "@deepseek-ai/schemastery": "~3.19.0"
+    "@deepseek-ai/cordis": "~4.2.2-alpha.3",
+    "@deepseek-ai/dsh-compaction-basic": "^0.4.0-alpha.1",
+    "@deepseek-ai/schemastery": "~3.20.2-alpha.3"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {
@@ -63,9 +66,9 @@
     }
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0",
-    "@deepseek-ai/dsh-compaction-basic": "0.2.2-rc.1",
-    "@deepseek-ai/schemastery": "~3.19.0",
+    "@deepseek-ai/cordis": "~4.2.2-alpha.3",
+    "@deepseek-ai/dsh-compaction-basic": "0.4.0-alpha.1",
+    "@deepseek-ai/schemastery": "~3.20.2-alpha.3",
     "esbuild": "^0.25.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

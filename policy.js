@@ -5,24 +5,20 @@ export function validatePercent(percent) {
   return percent;
 }
 
-// Keep the shipped 16% tail at the default threshold. At lower thresholds,
-// reduce it to at most one fifth of the requested window fraction, so it
-// cannot defeat early compaction. Never mutate the native frozen config.
-function withRatio(policy, inherited, ratio) {
-  const next = { ...policy, thresholdRatio: ratio };
-  const tailRatio = Math.min(policy.retainRatio ?? inherited.retainRatio ?? 0.16, ratio / 5);
-  // An explicit absolute tail is converted to a conservative relative tail:
-  // an absolute budget cannot be validated against an arbitrary model here.
-  delete next.retainTokens;
-  next.retainRatio = tailRatio;
-  return Object.freeze(next);
+// Only the automatic trigger threshold is controlled. DSH 0.4's native engine
+// owns retention, quoted dialogue, pruning, summaries and recovery; every other
+// resolved field (including retainTail, retainRatio, retainTokens, quoteRatio
+// and quoteTokens) is preserved verbatim, even when retainTail is true. Never
+// mutate the native frozen config.
+function withThreshold(policy, ratio) {
+  return Object.freeze({ ...policy, thresholdRatio: ratio });
 }
 
 export function controlledConfig(base, percent) {
   const ratio = validatePercent(percent) / 100;
   return Object.freeze({
-    ...withRatio(base, base, ratio),
-    modelPolicies: Object.freeze(base.modelPolicies.map(policy => withRatio(policy, base, ratio))),
+    ...withThreshold(base, ratio),
+    modelPolicies: Object.freeze(base.modelPolicies.map(policy => withThreshold(policy, ratio))),
   });
 }
 
