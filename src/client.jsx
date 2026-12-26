@@ -40,7 +40,7 @@ export function ControlCard({ scope }) {
   }
   return <details className="dcc-card" open>
     <style>{css}</style>
-    <summary><div><h3>自动压缩阈值</h3><p className="dcc-muted">设置上下文达到模型窗口的多少百分比时，自动执行 Compact。</p></div><span className="dcc-chevron" aria-hidden="true">⌄</span></summary>
+    <summary><div><h3>自动压缩阈值</h3><p className="dcc-muted">设置自动 Compact 使用的窗口比例；实际触发点由 DSH 原生余量共同决定。</p></div><span className="dcc-chevron" aria-hidden="true">⌄</span></summary>
     <div className="dcc-body"><div className="dcc-divider">
       <div className="dcc-label"><label htmlFor="dcc-threshold">触发比例</label><output className="dcc-percent" htmlFor="dcc-threshold">{percent}<span style={{fontSize:18}}> %</span></output></div>
       <input id="dcc-threshold" className="dcc-range" type="range" min="1" max="100" step="1" value={percent}
@@ -48,7 +48,7 @@ export function ControlCard({ scope }) {
         onChange={e => { setPercent(Number(e.target.value)); setSaved(false); setError(''); }} />
       <div className="dcc-scale" aria-hidden="true"><span>1%</span><span>50%</span><span>100%</span></div>
       <p className="dcc-muted">拖动滑块，或聚焦后用 ← / → / ↑ / ↓ 每次微调 1%。默认值为 80%。</p>
-      <div className="dcc-note"><p className="dcc-muted">保存后，已接入插件的会话从下一次执行步骤开始使用新比例。实际触发点仍受模型输出预留与安全余量限制，可能早于滑块比例；100% 也保留原生容量保护。</p><p className="dcc-muted" style={{marginTop:8}}>插件只控制自动压缩的触发阈值。保留与引用预算（包括 retainTail 等设置）、工具结果裁剪、摘要生成和溢出恢复均由 DSH 0.4 原生管理，插件不改写任何压缩策略字段。系统提示、工具定义等固定开销无法压缩，较低阈值可能无法一次就降到阈值以下。</p></div>
+      <div className="dcc-note"><p className="dcc-muted">保存后，已接入插件的会话从下一次执行步骤开始使用新比例。DSH 0.4.0-alpha.2 按 min(模型窗口 × 比例, 模型窗口 − headroomTokens) 计算触发点，不再扣除请求输出预留；100% 时触发点为窗口减去原生余量。</p><p className="dcc-muted" style={{marginTop:8}}>插件只控制自动压缩的触发阈值。保留与引用预算（包括 retainTail 等设置）、摘要生成和溢出恢复均由 DSH 0.4 原生管理，插件不改写任何压缩策略字段。较低比例可能受系统提示、工具定义等固定开销限制而无法一次降到位；若原生 headroomTokens 很小，过高比例可能无法给摘要留出 minSummaryTokens，DSH 会报配置错误并跳过自动压缩，此时请降低比例或调整原生压缩配置。</p></div>
       <div className="dcc-footer">
         <button type="button" className="dcc-button dcc-button-primary" disabled={!writable || saving || !dirty} onClick={() => save()}>{saving ? '保存中…' : '保存设置'}</button>
         <button type="button" className="dcc-button" disabled={!writable || saving || (percent === 80 && accepted === 80)} onClick={() => save(80)}>恢复默认 80%</button>
